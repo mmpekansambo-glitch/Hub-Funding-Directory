@@ -102,7 +102,7 @@ export async function loadData() {
       ])
       if (p.error) throw p.error
       if (s.error) throw s.error
-      return enrich({ programs: p.data, states: s.data, source: 'supabase', verified: '2026-11-22' })
+      return enrich({ programs: p.data, states: s.data, source: 'supabase', verified: p.data.reduce((m, r) => (r.date_verified > m ? r.date_verified : m), '') || '2026-11-22' })
     } catch (err) {
       console.warn('Supabase unavailable, using bundled data', err)
     }
